@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify a Falcon-signed form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="index.html">Key</a><a href="form.html">Sign a form</a><a href="verify.html" aria-current="page">Verify</a></nav>
+    <header>
+      <h1>Verify a signed form</h1>
+      <p class="lede">Check a signed form the way <code>falcon512.verify</code> would on chain, and check that its name and date are exactly what was signed. No key is needed.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Signed form</h2>
+        <span class="badge" id="verify-status">Nothing checked</span>
+      </div>
+      <p class="muted">Paste a signed form's JSON or open its file. Try changing a value and verifying again.</p>
+      <textarea id="verify-input" class="mono" rows="10" spellcheck="false" placeholder='{"format": "falcon-signed-form/v3", ...}'></textarea>
+      <div class="row">
+        <button id="verify" class="primary">Verify</button>
+        <label class="button secondary" for="verify-file">Open file</label>
+        <input type="file" id="verify-file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
+    <section class="card" id="verify-result" hidden>
+      <div class="card-head">
+        <h2>Result</h2>
+      </div>
+      <dl class="facts">
+        <div><dt>Signature</dt><dd id="vr-signature"></dd></div>
+        <div><dt>Contents</dt><dd id="vr-fields-match"></dd></div>
+        <div><dt>Context</dt><dd class="mono" id="vr-context"></dd></div>
+        <div><dt>Signer</dt><dd id="vr-signer"></dd></div>
+      </dl>
+      <table class="fields-table">
+        <tbody id="vr-fields"></tbody>
+      </table>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <footer class="muted">falcon512.verify operands: signature 666 B · public key 897 B · message 32 B · context 16 B</footer>
+  </main>
+  <script type="module" src="verify.js"></script>
+</body>
+</html>

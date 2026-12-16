@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Falcon guardian key</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="index.html" aria-current="page">Key</a><a href="form.html">Sign a form</a><a href="verify.html">Verify</a></nav>
+    <header>
+      <h1>Falcon guardian key</h1>
+      <p class="lede">Generate a quantum-safe Falcon-512 key in this browser. The private key never leaves the page; only the public key goes to the vault.</p>
+    </header>
+
+    <section class="card" id="key-card">
+      <div class="card-head">
+        <h2>1. Your key</h2>
+        <span class="badge" id="key-status">No key</span>
+      </div>
+
+      <div id="no-key">
+        <p class="muted">Keys are generated locally with the Poseidon-hashed FN-DSA that <code>falcon512.verify</code> uses, compiled to WebAssembly.</p>
+        <div class="row">
+          <button id="generate" class="primary">Generate Falcon key</button>
+          <label class="button secondary" for="import-file">Import key file</label>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div id="has-key" hidden>
+        <dl class="facts">
+          <div><dt>Public key</dt><dd><span id="pk-fingerprint" class="mono"></span> <span class="muted" id="pk-size"></span></dd></div>
+          <div><dt>Generated</dt><dd id="key-meta"></dd></div>
+        </dl>
+
+        <div class="field">
+          <div class="field-head">
+            <span>Public key (hex)</span>
+            <button class="link" data-copy="pk-hex">Copy</button>
+          </div>
+          <textarea id="pk-hex" class="mono" rows="4" readonly></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span>Private key (hex)</span>
+            <span>
+              <button class="link" id="reveal-sk">Show</button>
+              <button class="link" data-copy="sk-hex">Copy</button>
+            </span>
+          </div>
+          <textarea id="sk-hex" class="mono secret" rows="4" readonly></textarea>
+          <p class="hint">Stored in this browser's local storage for the demo. Never paste it into the backend or a chat.</p>
+        </div>
+
+        <div class="row">
+          <button id="download" class="secondary">Download key file</button>
+          <button id="forget" class="danger">Forget key</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sign-card" hidden>
+      <div class="card-head">
+        <h2>2. Sign a message</h2>
+        <span class="badge" id="verify-status">Not signed</span>
+      </div>
+      <p class="muted">Sign any 32-byte message, the size of <code>falcon512.verify</code>'s message operand, under an all-zero 16-byte context.</p>
+
+      <div class="field">
+        <div class="field-head">
+          <span>Message (32 bytes, hex)</span>
+          <button class="link" id="random-digest">Random</button>
+        </div>
+        <input id="digest" class="mono" spellcheck="false" autocomplete="off" placeholder="64 hex characters">
+      </div>
+
+      <div class="row">
+        <button id="sign" class="primary">Sign</button>
+        <button id="verify" class="secondary" disabled>Verify</button>
+        <button id="tamper" class="secondary" disabled>Tamper one byte</button>
+      </div>
+
+      <div class="field" id="sig-field" hidden>
+        <div class="field-head">
+          <span>Signature (hex) <span class="muted" id="sig-size"></span></span>
+          <button class="link" data-copy="sig-hex">Copy</button>
+        </div>
+        <textarea id="sig-hex" class="mono" rows="5" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="card" id="vector-card" hidden>
+      <div class="card-head">
+        <h2>3. Test vector</h2>
+      </div>
+      <p class="muted">Exports this key, the four operands and a tampered signature as JSON for the core and vault tests. Use it with throwaway keys only: the file contains the private key.</p>
+      <div class="row">
+        <button id="export-vector" class="secondary" disabled>Download test vector</button>
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <footer class="muted">falcon512.verify operands: signature 666 B · public key 897 B · message 32 B · context 16 B</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

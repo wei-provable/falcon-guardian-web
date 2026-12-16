@@ -1,0 +1,9 @@
+# Rust build output
+target/
+
+# macOS
+.DS_Store
+
+# Key files and test vectors downloaded from the pages hold private keys: never commit them.
+falcon-key-*.json
+falcon-test-vector.json

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign a form with Falcon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="index.html">Key</a><a href="form.html" aria-current="page">Sign a form</a><a href="verify.html">Verify</a></nav>
+    <header>
+      <h1>Sign a form</h1>
+      <p class="lede">Fill in the form and sign it with your Falcon guardian key. Anyone with the signed file can check it on the Verify page.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Form</h2>
+        <span class="badge" id="signer-status">No key</span>
+      </div>
+      <p class="muted" id="no-key-note" hidden>There is no Falcon key in this browser. <a href="index.html">Generate or import one</a> first.</p>
+
+      <form id="form" novalidate>
+        <div class="grid">
+          <label class="field">
+            <span class="field-head">Name <span class="muted" id="name-count"></span></span>
+            <input name="Name" id="name" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field-head">Date</span>
+            <input name="Date" id="date" type="date" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <button type="submit" id="sign" class="primary">Sign form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="signed-card" hidden>
+      <div class="card-head">
+        <h2>Signed form</h2>
+        <span class="badge ok">Signed</span>
+      </div>
+      <dl class="facts">
+        <div><dt>Signed by</dt><dd class="mono" id="signed-by"></dd></div>
+        <div><dt>Context</dt><dd class="mono" id="signed-context"></dd></div>
+      </dl>
+      <div class="field">
+        <div class="field-head"><span>Message operand (32 bytes): tag, date, name length, name, zero padding</span></div>
+        <pre class="mono" id="signed-message"></pre>
+      </div>
+      <div class="row">
+        <button id="download-signed" class="primary">Download signed form</button>
+        <button id="copy-signed" class="secondary">Copy JSON</button>
+        <a id="open-verify" class="button secondary" href="verify.html">Verify this form</a>
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <footer class="muted">falcon512.verify operands: signature 666 B · public key 897 B · message 32 B · context 16 B</footer>
+  </main>
+  <script type="module" src="form.js"></script>
+</body>
+</html>
