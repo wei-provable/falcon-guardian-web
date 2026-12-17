@@ -7,10 +7,11 @@ import init, {
   signature_size_bytes,
 } from "./pkg/falcon_wasm.js";
 import { STORAGE_KEY, $, toHex, fromHex, fingerprint, loadStoredKey, setBadge, showError, download, CONTEXT_SIZE } from "./common.js";
+import { initRegistry, keyChanged } from "./registry.js";
 
 // The raw-digest test on this page signs under an all-zero 16-byte context.
 const ZERO_CONTEXT = new Uint8Array(CONTEXT_SIZE);
-const LIBRARY = "Poseidon-hashed FN-DSA (snarkVM-wasbad 10754882d)";
+const LIBRARY = "Poseidon-hashed FN-DSA (snarkVM-wasbad 6add43e8f)";
 
 const state = { signingKey: null, publicKey: null, createdAt: null, digest: null, signature: null };
 
@@ -24,6 +25,7 @@ function setKey(signingKey, createdAt, note) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ signingKey: toHex(signingKey), createdAt }));
   resetSignature();
   render(note);
+  keyChanged();
 }
 
 function forgetKey() {
@@ -31,6 +33,7 @@ function forgetKey() {
   localStorage.removeItem(STORAGE_KEY);
   resetSignature();
   render();
+  keyChanged();
 }
 
 function resetSignature() {
@@ -198,6 +201,7 @@ async function main() {
   $("digest").addEventListener("input", () => { if (state.signature) setBadge($("verify-status"), "Digest changed"); });
 
   randomDigest();
+  initRegistry(() => (state.signingKey ? { signingKey: state.signingKey, publicKey: state.publicKey } : null));
 
   const saved = loadStoredKey();
   if (saved) {

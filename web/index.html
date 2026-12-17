@@ -102,6 +102,105 @@
       </div>
     </section>
 
+    <section class="card" id="registry-card">
+      <div class="card-head">
+        <h2>4. Key registries</h2>
+        <span class="badge" id="registry-status">None</span>
+      </div>
+      <p class="muted">A registry is a Merkle tree of up to 1,023 public keys, as in snarkVM's <code>falcon512_verify_member.aleo</code> test. Leaf 0 holds a hash of the registry's name, so two registries never share a root. Each key added gives a new root, and every root is kept. Registries are saved in this browser only; nothing is on chain.</p>
+      <div class="field">
+        <div class="field-head"><span>New registry <span class="muted" id="registry-name-count"></span></span></div>
+        <input id="registry-name" placeholder="For example: US Board Certified Oncologists" autocomplete="off">
+      </div>
+      <div class="row">
+        <button id="create-registry" class="primary">Create registry</button>
+        <button id="load-example" class="secondary">Load the test's example</button>
+      </div>
+      <p class="hint">The example creates the test's three registries with three keys each. Your key is the second oncologist, the test's signer.</p>
+      <div id="registry-list"></div>
+    </section>
+
+    <section class="card" id="member-card" hidden>
+      <div class="card-head">
+        <h2>5. Sign as a registry member</h2>
+        <span class="badge" id="member-status">Not signed</span>
+      </div>
+      <p class="muted">Prove that a key in a registry signed a message, without showing which key. The transaction reveals the message, the context and the registry root. The signature, your public key and the Merkle path stay private.</p>
+      <p class="muted" id="member-empty">Add your key to a registry first.</p>
+      <div id="member-form" hidden>
+        <div class="grid">
+          <label class="field">
+            <span class="field-head">Registry</span>
+            <select id="member-registry"></select>
+          </label>
+          <label class="field">
+            <span class="field-head">Prove against the root</span>
+            <select id="member-version"></select>
+          </label>
+        </div>
+        <p class="hint" id="member-anonymity"></p>
+        <label class="field">
+          <span class="field-head">Message <span class="muted" id="member-text-count"></span></span>
+          <input id="member-text" autocomplete="off">
+        </label>
+        <div class="row">
+          <button id="member-sign" class="primary">Sign as a member</button>
+        </div>
+      </div>
+
+      <div id="member-result" hidden>
+        <dl class="facts">
+          <div><dt>Public</dt><dd>message, context <code>falcon-member-v1</code>, root <span class="mono" id="member-root"></span></dd></div>
+          <div><dt>Private</dt><dd>signature, public key <span class="mono" id="member-pk"></span>, Merkle path of leaf <span id="member-leaf-index"></span></dd></div>
+          <div><dt>Checked here</dt><dd id="member-checks"></dd></div>
+        </dl>
+        <div class="field">
+          <div class="field-head">
+            <span>Inputs of <code>falcon512_verify_member.aleo/verify</code>, in order</span>
+            <button class="link" data-copy="member-inputs">Copy</button>
+          </div>
+          <textarea id="member-inputs" class="mono" rows="6" readonly></textarea>
+        </div>
+        <div class="row">
+          <button id="member-download" class="primary">Download membership proof</button>
+          <button id="member-identify" class="secondary">Identify the signer</button>
+        </div>
+        <p class="hint">The proof file holds your private inputs. Keep it to yourself; it is what you'd submit, not what others see.</p>
+      </div>
+
+      <details class="program-source">
+        <summary>Program source: falcon512_verify_member.aleo</summary>
+        <div class="field-head"><span class="muted">From the snarkVM test. It outputs the signature check instead of asserting it, so a vault built on it must add <code>assert.eq r17 true</code>.</span> <button class="link" data-copy="program-source">Copy</button></div>
+        <textarea id="program-source" class="mono" rows="14" readonly></textarea>
+      </details>
+    </section>
+
+    <section class="card" id="identify-card">
+      <div class="card-head">
+        <h2>6. Identify the registry</h2>
+        <span class="badge" id="identify-status">Nothing checked</span>
+      </div>
+      <p class="muted">Play the test's verifier. It sees the transaction's public values and looks the root up in the root history of every registry it knows. It learns which registry signed, and how many keys it had, but not which key.</p>
+      <div class="field">
+        <textarea id="identify-input" class="mono" rows="5" spellcheck="false" placeholder='{"format": "falcon-member-proof/v1", ...}'></textarea>
+      </div>
+      <div class="row">
+        <button id="identify" class="primary">Identify</button>
+        <label class="button secondary" for="identify-file">Open file</label>
+        <input type="file" id="identify-file" accept="application/json,.json" hidden>
+      </div>
+      <div id="identify-result" hidden>
+        <table class="fields-table">
+          <tr><th>Message</th><td id="id-message"></td></tr>
+          <tr><th>Root</th><td class="mono" id="id-root"></td></tr>
+          <tr><th>Registry</th><td id="id-registry"></td></tr>
+          <tr><th>Could be</th><td id="id-members"></td></tr>
+          <tr><th>Proof checks</th><td id="id-checks"></td></tr>
+        </table>
+        <p class="hint">A real verifier trusts the zero-knowledge proof for the checks. This page has no prover, so it runs them with the file's private inputs.</p>
+      </div>
+    </section>
+
     <p id="error" class="error" role="alert" hidden></p>
 
     <footer class="muted">falcon512.verify operands: signature 666 B · public key 897 B · message 32 B · context 16 B</footer>

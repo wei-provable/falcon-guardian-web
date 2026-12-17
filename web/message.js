@@ -15,7 +15,7 @@
 
 /** The signed-form JSON format and the falcon512.verify context it signs under. */
 export const FORMAT = "falcon-signed-form/v3";
-export const ALGORITHM = "falcon512.verify: Falcon-512, Poseidon-hashed FN-DSA (snarkVM-wasbad 10754882d)";
+export const ALGORITHM = "falcon512.verify: Falcon-512, Poseidon-hashed FN-DSA (snarkVM-wasbad 6add43e8f)";
 export const CONTEXT_TEXT = "aleo-falcon-form";
 export const CONTEXT = new TextEncoder().encode(CONTEXT_TEXT); // exactly 16 bytes
 
@@ -34,17 +34,24 @@ const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[
 
 const utf8 = (s) => new TextEncoder().encode(s);
 
-/** Puts a typed name in canonical form (NFC, trimmed) and rejects characters that can't be signed safely. */
-export function canonicalName(raw) {
-  if (LONE_SURROGATE.test(raw)) throw new Error("The name contains an invalid character.");
-  const name = raw.normalize("NFC").trim();
-  if (!name) throw new Error('Fill in "Name".');
-  if (CONTROL.test(name)) throw new Error("The name can't contain control characters such as tabs or line breaks.");
-  if (BIDI_CONTROLS.test(name)) throw new Error("The name can't contain text-direction control characters.");
-  const length = utf8(name).length;
-  if (length > NAME_MAX) throw new Error(`The name is ${length} bytes in UTF-8; the limit is ${NAME_MAX}.`);
-  return name;
+/**
+ * Puts typed text in canonical form (NFC, trimmed) and rejects characters that can't be signed safely.
+ * `label` names the field in errors, such as "Name"; `max` is the limit in UTF-8 bytes.
+ */
+export function canonicalText(raw, label, max) {
+  const lower = label.toLowerCase();
+  if (LONE_SURROGATE.test(raw)) throw new Error(`The ${lower} contains an invalid character.`);
+  const text = raw.normalize("NFC").trim();
+  if (!text) throw new Error(`Fill in "${label}".`);
+  if (CONTROL.test(text)) throw new Error(`The ${lower} can't contain control characters such as tabs or line breaks.`);
+  if (BIDI_CONTROLS.test(text)) throw new Error(`The ${lower} can't contain text-direction control characters.`);
+  const length = utf8(text).length;
+  if (length > max) throw new Error(`The ${lower} is ${length} bytes in UTF-8; the limit is ${max}.`);
+  return text;
 }
+
+/** Puts a typed name in canonical form (NFC, trimmed) and rejects characters that can't be signed safely. */
+export const canonicalName = (raw) => canonicalText(raw, "Name", NAME_MAX);
 
 /** Parses "YYYY-MM-DD" into numbers, rejecting dates that don't exist. */
 export function parseDate(date) {

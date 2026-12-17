@@ -2,9 +2,10 @@
 
 Browser pages for the Falcon hackathon ("Backend and web page" workstream). They generate a Falcon-512 key locally and sign data in the exact operand format of snarkVM's `falcon512.verify`.
 
-- `falcon-wasm/`: Rust crate wrapping the Poseidon-hashed FN-DSA from `snarkVM-wasbad/algorithms/fn-dsa` pinned to `staging` at `05c2d6c7c` on GitHub, compiled to WebAssembly.
+- `falcon-wasm/`: Rust crate wrapping the Poseidon-hashed FN-DSA from `snarkVM-wasbad/algorithms/fn-dsa` pinned to `staging` at `6add43e8f` on GitHub, compiled to WebAssembly. `src/registry.rs` builds key registries with Aleo's `hash.psd2/psd4/psd8`.
 - `web/`: static pages; `web/pkg/` is the built wasm, committed so the pages run without Rust.
   - `index.html` / `app.js`: generate, import or download the key; sign and verify a raw 32-byte message under an all-zero context; export a test vector.
+  - `registry.js` / `member.js` (on the Key page): key registries, signing as a registry member, and identifying the registry. See below.
   - `form.html` / `form.js`: fill in a form (name, date) and sign it with the key saved in this browser. "Verify this form" opens it on the Verify page.
   - `verify.html` / `verify.js`: verify any signed form; needs no key.
   - `message.js`: the form's message encoding and the shared format and context constants.
@@ -53,6 +54,49 @@ A signed form is JSON with the four operands as hex, at their exact sizes:
 
 Each form has exactly one encoding, and the decoder accepts only that encoding: any other tag, an impossible date, a bad length, invalid or non-NFC UTF-8, or a non-zero padding byte is rejected. Unit tests: `node --test tests/`.
 
+## Key registries
+
+The Key page recreates snarkVM-wasbad's `test_falcon512_verify_member_of_registries_at_v25`
+(`synthesizer/src/vm/tests/test_v25/falcon512_verify.rs`). A member proves that a key in a registry signed a message,
+without showing which key. A verifier who knows the registries' root histories learns which registry signed, and how
+many keys it had, but not which key.
+
+- **Registry:** a depth-10 Merkle tree (1,024 leaves). Leaf 0 is the tag, `hash.psd2.raw` of the name's bytes, so
+  registries never share a root. Each key's leaf is `hash.psd8.raw` of its 897 bytes; parents are `hash.psd4.raw` of
+  `[left, right]`; unused leaves are zero. Keys are added in order, and the root after every insertion is kept.
+  Registries live in this browser's local storage only.
+- **Load the test's example:** the test's three registries with three keys each; your key is the second oncologist.
+  The other keys are random, so roots differ from the test's run, but the hashing is the same.
+- **Sign as a member:** pick a registry and a root (the latest hides you best: an older root shows you're one of the
+  keys added before it). The page signs a member message and outputs the six inputs of
+  `falcon512_verify_member.aleo/verify`, and the program's source.
+- **Identify:** paste a membership proof. The page runs the program's two checks with the file's private inputs (a real
+  verifier trusts the zero-knowledge proof instead) and looks the root up in every registry it knows.
+
+The program outputs the signature check instead of asserting it: a transaction with a bad signature is accepted and
+outputs `false`. A vault built on it must assert the output. Nothing on chain ties a root to a registry either; a
+verifier needs a trusted root history.
+
+### Member message (32 bytes, [web/member.js](web/member.js))
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 1 | tag `0x02`: registry member message, layout v1 (never a signed form) |
+| 1 | 1 | text length L in bytes, 1..30 |
+| 2 | L | text: UTF-8, Unicode NFC, trimmed, no control or bidi-control characters |
+| 2+L | 30−L | padding, all `0x00` |
+
+Context: ASCII `falcon-member-v1` (16 bytes). A membership proof file (`falcon-member-proof/v1`) holds all six inputs,
+including the private ones: it is what the signer submits, not what others see. It never names the registry.
+
+### How it was checked
+
+- Rust tests compare every hash with snarkVM's `MainnetV0::hash_psd2/4/8` over `Plaintext::to_fields_raw`, and the tree
+  with the test's `falcon512_key_tree`.
+- A page-made proof was run through snarkVM's own `Process` (authorize and evaluate, no proving) with the page's
+  program source: `true` as made, `false` with a flipped signature byte, and rejected with a flipped path bit or another
+  root. The page's registries were rebuilt with the test's helper code and all tags and roots matched.
+
 ## Run
 
 The built wasm is committed, so only Python is needed:
@@ -83,4 +127,5 @@ Keys made by the pages stay in the browser. Downloaded key files and test vector
 
 - Register, deposit and withdraw through the backend (I7), which doesn't exist yet.
 - The withdrawal message layout (I3) isn't written yet.
-- The public key hash for `register_guardian(key_hash: field)`: the hash function isn't specified in I4.
+- The public key hash for `register_guardian(key_hash: field)`: I4 doesn't specify it. The registry uses `hash.psd8.raw` of the key bytes, as snarkVM's test does.
+- Registries are local to one browser. Sharing them, or keeping their roots on chain, isn't built.

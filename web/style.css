@@ -171,6 +171,19 @@ pre {
   color: var(--text);
 }
 
+/* Key registries: one bordered block per registry inside the card. */
+.registry { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+.registry h3 { font-size: 15px; margin: 0; }
+.registry details:not(.collapsible) { margin-top: 10px; }
+.registry details:not(.collapsible) > summary { margin-bottom: 6px; }
+.members-table th { width: auto; }
+.members-table th:first-child, .members-table td:first-child { width: 44px; }
+.members-table th:last-child, .members-table td:last-child { width: 64px; white-space: nowrap; }
+.badge.inline { margin-left: 8px; font-size: 11px; padding: 1px 8px; }
+select { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+.program-source { margin-top: 16px; }
+.program-source textarea { margin-top: 6px; }
+
 .ok-text { color: var(--ok); }
 .bad-text { color: var(--bad); }
 
