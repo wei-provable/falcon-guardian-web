@@ -19,7 +19,7 @@ function readFields() {
   let name;
   try { name = canonicalName($("name").value); } catch (err) { $("name").focus(); throw err; }
   const date = $("date").value;
-  if (!date) { $("date").focus(); throw new Error('Fill in "Date".'); }
+  if (!date) { $("date").focus(); throw new Error('Fill in "Requested wellness day".'); }
   return { name, date };
 }
 
