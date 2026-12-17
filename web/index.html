@@ -63,43 +63,47 @@
     </section>
 
     <section class="card" id="sign-card" hidden>
-      <div class="card-head">
-        <h2>2. Sign a message</h2>
-        <span class="badge" id="verify-status">Not signed</span>
-      </div>
-      <p class="muted">Sign any 32-byte message, the size of <code>falcon512.verify</code>'s message operand, under an all-zero 16-byte context.</p>
+      <details class="collapsible">
+        <summary class="card-head">
+          <span class="summary-title"><span class="chevron" aria-hidden="true"></span><h2>2. Sign a message</h2></span>
+          <span class="badge" id="verify-status">Not signed</span>
+        </summary>
+        <p class="muted">Sign any 32-byte message, the size of <code>falcon512.verify</code>'s message operand, under an all-zero 16-byte context.</p>
 
-      <div class="field">
-        <div class="field-head">
-          <span>Message (32 bytes, hex)</span>
-          <button class="link" id="random-digest">Random</button>
+        <div class="field">
+          <div class="field-head">
+            <span>Message (32 bytes, hex)</span>
+            <button class="link" id="random-digest">Random</button>
+          </div>
+          <input id="digest" class="mono" spellcheck="false" autocomplete="off" placeholder="64 hex characters">
         </div>
-        <input id="digest" class="mono" spellcheck="false" autocomplete="off" placeholder="64 hex characters">
-      </div>
 
-      <div class="row">
-        <button id="sign" class="primary">Sign</button>
-        <button id="verify" class="secondary" disabled>Verify</button>
-        <button id="tamper" class="secondary" disabled>Tamper one byte</button>
-      </div>
-
-      <div class="field" id="sig-field" hidden>
-        <div class="field-head">
-          <span>Signature (hex) <span class="muted" id="sig-size"></span></span>
-          <button class="link" data-copy="sig-hex">Copy</button>
+        <div class="row">
+          <button id="sign" class="primary">Sign</button>
+          <button id="verify" class="secondary" disabled>Verify</button>
+          <button id="tamper" class="secondary" disabled>Tamper one byte</button>
         </div>
-        <textarea id="sig-hex" class="mono" rows="5" spellcheck="false"></textarea>
-      </div>
+
+        <div class="field" id="sig-field" hidden>
+          <div class="field-head">
+            <span>Signature (hex) <span class="muted" id="sig-size"></span></span>
+            <button class="link" data-copy="sig-hex">Copy</button>
+          </div>
+          <textarea id="sig-hex" class="mono" rows="5" spellcheck="false"></textarea>
+        </div>
+      </details>
     </section>
 
     <section class="card" id="vector-card" hidden>
-      <div class="card-head">
-        <h2>3. Test vector</h2>
-      </div>
-      <p class="muted">Exports this key, the four operands and a tampered signature as JSON for the core and vault tests. Use it with throwaway keys only: the file contains the private key.</p>
-      <div class="row">
-        <button id="export-vector" class="secondary" disabled>Download test vector</button>
-      </div>
+      <details class="collapsible">
+        <summary class="card-head">
+          <span class="summary-title"><span class="chevron" aria-hidden="true"></span><h2>3. Test vector</h2></span>
+        </summary>
+        <p class="muted">Exports this key, the four operands and a tampered signature as JSON for the core and vault tests. Use it with throwaway keys only: the file contains the private key.</p>
+        <div class="row">
+          <button id="export-vector" class="secondary" disabled>Download test vector</button>
+        </div>
+      </details>
     </section>
 
     <p id="error" class="error" role="alert" hidden></p>
