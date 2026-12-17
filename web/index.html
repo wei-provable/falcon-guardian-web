@@ -59,52 +59,23 @@
           <button id="download" class="secondary">Download key file</button>
           <button id="forget" class="danger">Forget key</button>
         </div>
-      </div>
-    </section>
-
-    <section class="card" id="sign-card" hidden>
-      <div class="card-head">
-        <h2>2. Sign a message</h2>
-        <span class="badge" id="verify-status">Not signed</span>
-      </div>
-      <p class="muted">Sign any 32-byte message, the size of <code>falcon512.verify</code>'s message operand, under an all-zero 16-byte context.</p>
-
-      <div class="field">
-        <div class="field-head">
-          <span>Message (32 bytes, hex)</span>
-          <button class="link" id="random-digest">Random</button>
-        </div>
-        <input id="digest" class="mono" spellcheck="false" autocomplete="off" placeholder="64 hex characters">
-      </div>
-
-      <div class="row">
-        <button id="sign" class="primary">Sign</button>
-        <button id="verify" class="secondary" disabled>Verify</button>
-        <button id="tamper" class="secondary" disabled>Tamper one byte</button>
-      </div>
-
-      <div class="field" id="sig-field" hidden>
-        <div class="field-head">
-          <span>Signature (hex) <span class="muted" id="sig-size"></span></span>
-          <button class="link" data-copy="sig-hex">Copy</button>
-        </div>
-        <textarea id="sig-hex" class="mono" rows="5" spellcheck="false"></textarea>
+        <p class="hint">To sign with this key, use <a href="form.html">Sign a form</a>.</p>
       </div>
     </section>
 
     <section class="card" id="vector-card" hidden>
       <div class="card-head">
-        <h2>3. Test vector</h2>
+        <h2>2. Test vector</h2>
       </div>
-      <p class="muted">Exports this key, the four operands and a tampered signature as JSON for the core and vault tests. Use it with throwaway keys only: the file contains the private key.</p>
+      <p class="muted">Signs a random 32-byte message under an all-zero context and exports this key, the four operands and a tampered signature as JSON for the core and vault tests. Use it with throwaway keys only: the file contains the private key.</p>
       <div class="row">
-        <button id="export-vector" class="secondary" disabled>Download test vector</button>
+        <button id="export-vector" class="secondary">Download test vector</button>
       </div>
     </section>
 
     <section class="card" id="registry-card">
       <div class="card-head">
-        <h2>4. Key registries</h2>
+        <h2>3. Key registries</h2>
         <span class="badge" id="registry-status">None</span>
       </div>
       <p class="muted">A registry is a Merkle tree of up to 1,023 public keys, as in snarkVM's <code>falcon512_verify_member.aleo</code> test. Leaf 0 holds a hash of the registry's name, so two registries never share a root. Each key added gives a new root, and every root is kept. Registries are saved in this browser only; nothing is on chain.</p>
@@ -122,7 +93,7 @@
 
     <section class="card" id="member-card" hidden>
       <div class="card-head">
-        <h2>5. Sign as a registry member</h2>
+        <h2>4. Sign as a registry member</h2>
         <span class="badge" id="member-status">Not signed</span>
       </div>
       <p class="muted">Prove that a key in a registry signed a message, without showing which key. The transaction reveals the message, the context and the registry root. The signature, your public key and the Merkle path stay private.</p>
@@ -177,7 +148,7 @@
 
     <section class="card" id="identify-card">
       <div class="card-head">
-        <h2>6. Identify the registry</h2>
+        <h2>5. Identify the registry</h2>
         <span class="badge" id="identify-status">Nothing checked</span>
       </div>
       <p class="muted">Play the test's verifier. It sees the transaction's public values and looks the root up in the root history of every registry it knows. It learns which registry signed, and how many keys it had, but not which key.</p>

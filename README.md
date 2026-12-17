@@ -4,7 +4,7 @@ Browser pages for the Falcon hackathon ("Backend and web page" workstream). They
 
 - `falcon-wasm/`: Rust crate wrapping the Poseidon-hashed FN-DSA from `snarkVM-wasbad/algorithms/fn-dsa` pinned to `staging` at `6add43e8f` on GitHub, compiled to WebAssembly. `src/registry.rs` builds key registries with Aleo's `hash.psd2/psd4/psd8`.
 - `web/`: static pages; `web/pkg/` is the built wasm, committed so the pages run without Rust.
-  - `index.html` / `app.js`: generate, import or download the key; sign and verify a raw 32-byte message under an all-zero context; export a test vector.
+  - `index.html` / `app.js`: generate, import or download the key; export a test vector (a random 32-byte message signed under an all-zero context). Signing is on the Sign a form page.
   - `registry.js` / `member.js` (on the Key page): key registries, signing as a registry member, and identifying the registry. See below.
   - `form.html` / `form.js`: fill in a form (name, date) and sign it with the key saved in this browser. "Verify this form" opens it on the Verify page.
   - `verify.html` / `verify.js`: verify any signed form; needs no key.
