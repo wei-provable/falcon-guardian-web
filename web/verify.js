@@ -52,8 +52,8 @@ function onVerify() {
     const mine = myPublicKey && bytesEqual(publicKey, myPublicKey);
 
     verdict("vr-signature", sigOk, "Valid: falcon512.verify returns true", "Invalid: falcon512.verify returns false");
-    verdict("vr-fields-match", fieldsMatch, "The name and date match the signed message",
-      decodeError ? `Not a valid form message: ${decodeError}` : "Changed: the name or date differ from the signed message");
+    verdict("vr-fields-match", fieldsMatch, "The name and requested wellness day match the signed message",
+      decodeError ? `Not a valid form message: ${decodeError}` : "Changed: the name or requested wellness day differ from the signed message");
     verdict("vr-context", contextOk, CONTEXT_TEXT, "Not this form's context");
     $("vr-signer").innerHTML = "";
     const fp = document.createElement("span");
@@ -63,7 +63,7 @@ function onVerify() {
 
     const tbody = $("vr-fields");
     tbody.innerHTML = "";
-    for (const [label, value] of [["Name", fields.name], ["Date", fields.date]]) {
+    for (const [label, value] of [["Name", fields.name], ["Requested wellness day", fields.date]]) {
       const tr = document.createElement("tr");
       const th = document.createElement("th");
       const td = document.createElement("td");

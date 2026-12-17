@@ -28,8 +28,8 @@
             <input name="Name" id="name" autocomplete="name" required>
           </label>
           <label class="field">
-            <span class="field-head">Date</span>
-            <input name="Date" id="date" type="date" required>
+            <span class="field-head">Requested wellness day</span>
+            <input name="Requested wellness day" id="date" type="date" required>
           </label>
         </div>
 
@@ -50,7 +50,7 @@
           <div><dt>Context</dt><dd class="mono" id="signed-context"></dd></div>
         </dl>
         <div class="field">
-          <div class="field-head"><span>Message operand (32 bytes): tag, date, name length, name, zero padding</span></div>
+          <div class="field-head"><span>Message operand (32 bytes): tag, wellness day, name length, name, zero padding</span></div>
           <pre class="mono" id="signed-message"></pre>
         </div>
         <div class="row">
