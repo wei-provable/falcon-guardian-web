@@ -10,11 +10,20 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # The Poseidon-hashed FN-DSA that snarkVM's falcon512.verify uses (snarkVM-wasbad algorithms/fn-dsa),
-# pinned to staging at 05c2d6c7c (PR #2, falcon512.verify). Standard fn-dsa signatures do not verify
-# with that opcode. To build against a local clone instead, see README.md.
-fn-dsa = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f" }
+# pinned to staging at 6add43e8f (PR #3, falcon512.verify in functions). Standard fn-dsa signatures do
+# not verify with that opcode. To build against a local clone instead, see README.md.
+fn-dsa = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "6add43e8fabda0180892205548c1aa644adb17a4" }
+# The key registry hashes keys and tree nodes with Aleo's hash.psd2/psd4/psd8 instances, from the same commit.
+fn-dsa-comm = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "6add43e8fabda0180892205548c1aa644adb17a4" }
+snarkvm-console-algorithms = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "6add43e8fabda0180892205548c1aa644adb17a4" }
+snarkvm-console-types = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "6add43e8fabda0180892205548c1aa644adb17a4", default-features = false, features = ["field"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 wasm-bindgen = "0.2"
+
+[dev-dependencies]
+# Reference implementations (MainnetV0's hash_psd* over Plaintext::to_fields_raw) for the registry tests.
+snarkvm-console-network = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "6add43e8fabda0180892205548c1aa644adb17a4" }
+snarkvm-console-program = { git = "https://github.com/ProvableHQ/snarkVM-wasbad", rev = "6add43e8fabda0180892205548c1aa644adb17a4" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 # Browser randomness through crypto.getRandomValues.

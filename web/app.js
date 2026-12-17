@@ -6,13 +6,14 @@ import init, {
   public_key_size,
   signature_size_bytes,
 } from "./pkg/falcon_wasm.js";
-import { STORAGE_KEY, $, toHex, fromHex, fingerprint, loadStoredKey, setBadge, showError, download, CONTEXT_SIZE } from "./common.js";
+import { STORAGE_KEY, $, toHex, fromHex, fingerprint, loadStoredKey, setBadge, showError, download, MESSAGE_SIZE, CONTEXT_SIZE } from "./common.js";
+import { initRegistry, keyChanged } from "./registry.js";
 
-// The raw-digest test on this page signs under an all-zero 16-byte context.
+// The test vector signs a random message under an all-zero 16-byte context.
 const ZERO_CONTEXT = new Uint8Array(CONTEXT_SIZE);
-const LIBRARY = "Poseidon-hashed FN-DSA (snarkVM-wasbad 10754882d)";
+const LIBRARY = "Poseidon-hashed FN-DSA (snarkVM-wasbad 6add43e8f)";
 
-const state = { signingKey: null, publicKey: null, createdAt: null, digest: null, signature: null };
+const state = { signingKey: null, publicKey: null, createdAt: null };
 
 // ---------- key state ----------
 function setKey(signingKey, createdAt, note) {
@@ -22,30 +23,21 @@ function setKey(signingKey, createdAt, note) {
   state.publicKey = publicKey;
   state.createdAt = createdAt;
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ signingKey: toHex(signingKey), createdAt }));
-  resetSignature();
   render(note);
+  keyChanged();
 }
 
 function forgetKey() {
   state.signingKey = state.publicKey = state.createdAt = null;
   localStorage.removeItem(STORAGE_KEY);
-  resetSignature();
   render();
-}
-
-function resetSignature() {
-  state.signature = null;
-  state.digest = null;
-  $("sig-hex").value = "";
-  $("sig-field").hidden = true;
-  setBadge($("verify-status"), "Not signed");
+  keyChanged();
 }
 
 function render(note) {
   const has = !!state.signingKey;
   $("no-key").hidden = has;
   $("has-key").hidden = !has;
-  $("sign-card").hidden = !has;
   $("vector-card").hidden = !has;
   setBadge($("key-status"), has ? "Key ready" : "No key", has ? "ok" : "");
   if (has) {
@@ -55,10 +47,6 @@ function render(note) {
     $("sk-hex").value = toHex(state.signingKey);
     $("key-meta").textContent = new Date(state.createdAt).toLocaleString() + (note ? ` · ${note}` : "");
   }
-  const signed = !!state.signature;
-  $("verify").disabled = !signed;
-  $("tamper").disabled = !signed;
-  $("export-vector").disabled = !signed;
 }
 
 // ---------- actions ----------
@@ -95,81 +83,32 @@ function onDownload() {
   });
 }
 
-function readDigest() {
-  const bytes = fromHex($("digest").value);
-  if (bytes.length !== 32) throw new Error(`The digest must be 32 bytes (64 hex characters); this one is ${bytes.length} bytes.`);
-  return bytes;
-}
-
-function onSign() {
-  showError();
-  try {
-    const digest = readDigest();
-    const signature = sign(state.signingKey, digest, ZERO_CONTEXT);
-    state.digest = digest;
-    state.signature = signature;
-    $("sig-hex").value = toHex(signature);
-    $("sig-size").textContent = `· ${signature.length} bytes`;
-    $("sig-field").hidden = false;
-    setBadge($("verify-status"), "Signed");
-    render();
-  } catch (err) {
-    showError(err);
-  }
-}
-
-function onVerify() {
-  showError();
-  try {
-    const digest = readDigest();
-    const signature = fromHex($("sig-hex").value);
-    const ok = verify(signature, state.publicKey, digest, ZERO_CONTEXT);
-    setBadge($("verify-status"), ok ? "Valid signature" : "Rejected", ok ? "ok" : "bad");
-  } catch (err) {
-    setBadge($("verify-status"), "Rejected", "bad");
-    showError(err);
-  }
-}
-
-function tamper(signature) {
-  const out = new Uint8Array(signature);
-  out[100] ^= 0x01;
-  return out;
-}
-
-function onTamper() {
-  showError();
-  try {
-    const sig = fromHex($("sig-hex").value);
-    $("sig-hex").value = toHex(tamper(sig));
-    onVerify();
-  } catch (err) {
-    showError(err);
-  }
-}
-
 function onExportVector() {
-  const tampered = tamper(state.signature);
-  download("falcon-test-vector.json", {
-    description: "Falcon-512 test vector for falcon512.verify. TEST USE ONLY: contains a private key.",
-    library: LIBRARY,
-    logn: 9,
-    hashId: "raw (0x00)",
-    signingKey: toHex(state.signingKey),
-    operands: {
-      signature: toHex(state.signature),
-      publicKey: toHex(state.publicKey),
-      message: toHex(state.digest),
-      context: toHex(ZERO_CONTEXT),
-    },
-    valid: verify(state.signature, state.publicKey, state.digest, ZERO_CONTEXT),
-    tamperedSignature: toHex(tampered),
-    tamperedValid: verify(tampered, state.publicKey, state.digest, ZERO_CONTEXT),
-  });
-}
-
-function randomDigest() {
-  $("digest").value = toHex(crypto.getRandomValues(new Uint8Array(32)));
+  showError();
+  try {
+    const message = crypto.getRandomValues(new Uint8Array(MESSAGE_SIZE));
+    const signature = sign(state.signingKey, message, ZERO_CONTEXT);
+    const tampered = new Uint8Array(signature);
+    tampered[100] ^= 0x01;
+    download("falcon-test-vector.json", {
+      description: "Falcon-512 test vector for falcon512.verify. TEST USE ONLY: contains a private key.",
+      library: LIBRARY,
+      logn: 9,
+      hashId: "raw (0x00)",
+      signingKey: toHex(state.signingKey),
+      operands: {
+        signature: toHex(signature),
+        publicKey: toHex(state.publicKey),
+        message: toHex(message),
+        context: toHex(ZERO_CONTEXT),
+      },
+      valid: verify(signature, state.publicKey, message, ZERO_CONTEXT),
+      tamperedSignature: toHex(tampered),
+      tamperedValid: verify(tampered, state.publicKey, message, ZERO_CONTEXT),
+    });
+  } catch (err) {
+    showError(err);
+  }
 }
 
 // ---------- wiring ----------
@@ -190,14 +129,9 @@ async function main() {
   document.querySelectorAll("[data-copy]").forEach((btn) =>
     btn.addEventListener("click", () => navigator.clipboard.writeText($(btn.dataset.copy).value)),
   );
-  $("random-digest").addEventListener("click", randomDigest);
-  $("sign").addEventListener("click", onSign);
-  $("verify").addEventListener("click", onVerify);
-  $("tamper").addEventListener("click", onTamper);
   $("export-vector").addEventListener("click", onExportVector);
-  $("digest").addEventListener("input", () => { if (state.signature) setBadge($("verify-status"), "Digest changed"); });
 
-  randomDigest();
+  initRegistry(() => (state.signingKey ? { signingKey: state.signingKey, publicKey: state.publicKey } : null));
 
   const saved = loadStoredKey();
   if (saved) {

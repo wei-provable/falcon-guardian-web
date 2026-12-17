@@ -3,6 +3,26 @@
 version = 4
 
 [[package]]
+name = "ahash"
+version = "0.8.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
+dependencies = [
+ "cfg-if",
+ "getrandom 0.4.4",
+ "once_cell",
+ "serde",
+ "version_check",
+ "zerocopy",
+]
+
+[[package]]
+name = "allocator-api2"
+version = "0.2.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+
+[[package]]
 name = "anyhow"
 version = "1.0.105"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -74,6 +94,15 @@ checksum = "8a1f4a482976d8fcdf7c3077aace5d52caadd1a736cd79dbceeb339a934c6706"
 dependencies = [
  "bytes",
  "cfg_aliases",
+]
+
+[[package]]
+name = "bs58"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf88ba1141d185c399bee5288d850d63b8369520c1eafc32a0430b5b6c287bf4"
+dependencies = [
+ "tinyvec",
 ]
 
 [[package]]
@@ -290,6 +319,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "enum-iterator"
+version = "2.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4549325971814bda7a44061bf3fe7e487d447cba01e4220a4b454d630d7a016"
+dependencies = [
+ "enum-iterator-derive",
+]
+
+[[package]]
+name = "enum-iterator-derive"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "685adfa4d6f3d765a26bc5dbc936577de9abf756c1feeb3089b01dd395034842"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -300,9 +349,14 @@ name = "falcon-wasm"
 version = "0.1.0"
 dependencies = [
  "fn-dsa",
+ "fn-dsa-comm",
  "getrandom 0.2.17",
  "getrandom 0.4.4",
  "rand_core 0.6.4",
+ "snarkvm-console-algorithms",
+ "snarkvm-console-network",
+ "snarkvm-console-program",
+ "snarkvm-console-types",
  "wasm-bindgen",
 ]
 
@@ -319,7 +373,7 @@ dependencies = [
 [[package]]
 name = "fn-dsa"
 version = "0.4.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "fn-dsa-comm",
  "fn-dsa-kgen",
@@ -330,7 +384,7 @@ dependencies = [
 [[package]]
 name = "fn-dsa-comm"
 version = "0.4.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "cpufeatures 0.2.17",
  "rand_core 0.6.4",
@@ -341,7 +395,7 @@ dependencies = [
 [[package]]
 name = "fn-dsa-kgen"
 version = "0.4.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "fn-dsa-comm",
  "zeroize",
@@ -350,7 +404,7 @@ dependencies = [
 [[package]]
 name = "fn-dsa-sign"
 version = "0.4.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "fn-dsa-comm",
  "zeroize",
@@ -359,7 +413,7 @@ dependencies = [
 [[package]]
 name = "fn-dsa-vrfy"
 version = "0.4.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "fn-dsa-comm",
 ]
@@ -437,6 +491,11 @@ name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+dependencies = [
+ "allocator-api2",
+ "equivalent",
+ "foldhash",
+]
 
 [[package]]
 name = "hex"
@@ -515,6 +574,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "lazy_static"
+version = "1.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -573,6 +638,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "num-derive"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e4e98dc3b890f6c23a0f9d3d491a2823d0dea0fa656302a13dd225fa924112a8"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "num-integer"
 version = "0.1.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -589,6 +665,12 @@ checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
 ]
+
+[[package]]
+name = "once_cell"
+version = "1.21.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "parking_lot"
@@ -612,6 +694,12 @@ dependencies = [
  "smallvec",
  "windows-link",
 ]
+
+[[package]]
+name = "paste"
+version = "1.0.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "pin-project-lite"
@@ -779,6 +867,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "seq-macro"
+version = "0.3.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bc711410fbe7399f390ca1c3b60ad0f53f80e95c5eb935e52268a0e2cd49acc"
+
+[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -876,9 +970,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "snarkvm-algorithms"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "ahash",
+ "anyhow",
+ "blake2s_simd",
+ "cfg-if",
+ "hashbrown",
+ "hex",
+ "indexmap",
+ "itertools",
+ "num-traits",
+ "rand",
+ "rayon",
+ "serde",
+ "sha2",
+ "smallvec",
+ "snarkvm-curves",
+ "snarkvm-fields",
+ "snarkvm-parameters",
+ "snarkvm-utilities",
+ "thiserror",
+]
+
+[[package]]
+name = "snarkvm-console-account"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "bs58",
+ "snarkvm-console-network",
+ "snarkvm-console-types",
+ "tracing",
+ "zeroize",
+]
+
+[[package]]
 name = "snarkvm-console-algorithms"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "blake2s_simd",
  "hex",
@@ -892,9 +1024,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "snarkvm-console-collections"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "rayon",
+ "serde",
+ "snarkvm-console-algorithms",
+ "snarkvm-console-types",
+]
+
+[[package]]
+name = "snarkvm-console-network"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "anyhow",
+ "enum-iterator",
+ "indexmap",
+ "lazy_static",
+ "paste",
+ "serde",
+ "snarkvm-algorithms",
+ "snarkvm-console-algorithms",
+ "snarkvm-console-collections",
+ "snarkvm-console-network-environment",
+ "snarkvm-console-types",
+ "snarkvm-curves",
+ "snarkvm-parameters",
+]
+
+[[package]]
 name = "snarkvm-console-network-environment"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "anyhow",
  "bech32",
@@ -910,21 +1073,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "snarkvm-console-program"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "enum-iterator",
+ "indexmap",
+ "num-derive",
+ "num-traits",
+ "seq-macro",
+ "serde_json",
+ "snarkvm-console-account",
+ "snarkvm-console-algorithms",
+ "snarkvm-console-collections",
+ "snarkvm-console-network",
+ "snarkvm-console-types",
+ "snarkvm-utilities",
+]
+
+[[package]]
 name = "snarkvm-console-types"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "snarkvm-console-network-environment",
+ "snarkvm-console-types-address",
+ "snarkvm-console-types-boolean",
  "snarkvm-console-types-field",
  "snarkvm-console-types-group",
  "snarkvm-console-types-integers",
  "snarkvm-console-types-scalar",
+ "snarkvm-console-types-string",
+]
+
+[[package]]
+name = "snarkvm-console-types-address"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "snarkvm-console-network-environment",
+ "snarkvm-console-types-boolean",
+ "snarkvm-console-types-field",
+ "snarkvm-console-types-group",
 ]
 
 [[package]]
 name = "snarkvm-console-types-boolean"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "snarkvm-console-network-environment",
 ]
@@ -932,7 +1128,7 @@ dependencies = [
 [[package]]
 name = "snarkvm-console-types-field"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "smallvec",
  "snarkvm-console-network-environment",
@@ -943,7 +1139,7 @@ dependencies = [
 [[package]]
 name = "snarkvm-console-types-group"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "snarkvm-console-network-environment",
  "snarkvm-console-types-boolean",
@@ -954,7 +1150,7 @@ dependencies = [
 [[package]]
 name = "snarkvm-console-types-integers"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "snarkvm-console-network-environment",
  "snarkvm-console-types-boolean",
@@ -965,7 +1161,7 @@ dependencies = [
 [[package]]
 name = "snarkvm-console-types-scalar"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "snarkvm-console-network-environment",
  "snarkvm-console-types-boolean",
@@ -974,9 +1170,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "snarkvm-console-types-string"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "snarkvm-console-network-environment",
+ "snarkvm-console-types-boolean",
+ "snarkvm-console-types-field",
+ "snarkvm-console-types-integers",
+]
+
+[[package]]
 name = "snarkvm-curves"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "rand",
  "serde",
@@ -988,7 +1195,7 @@ dependencies = [
 [[package]]
 name = "snarkvm-fields"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "anyhow",
  "itertools",
@@ -1002,9 +1209,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "snarkvm-parameters"
+version = "5.1.0"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
+dependencies = [
+ "anyhow",
+ "cfg-if",
+ "hex",
+ "lazy_static",
+ "paste",
+ "rand",
+ "serde_json",
+ "sha2",
+ "snarkvm-curves",
+ "snarkvm-utilities",
+ "thiserror",
+]
+
+[[package]]
 name = "snarkvm-utilities"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "anyhow",
  "bincode",
@@ -1027,7 +1252,7 @@ dependencies = [
 [[package]]
 name = "snarkvm-utilities-derives"
 version = "5.1.0"
-source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f#05c2d6c7c60177cd26ca68b10d9073c38b6c2d4f"
+source = "git+https://github.com/ProvableHQ/snarkVM-wasbad?rev=6add43e8fabda0180892205548c1aa644adb17a4#6add43e8fabda0180892205548c1aa644adb17a4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1092,6 +1317,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "tinyvec"
+version = "1.13.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+
+[[package]]
 name = "tokio"
 version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1127,6 +1358,12 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "version_check"
+version = "0.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "wasi"
