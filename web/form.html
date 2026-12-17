@@ -40,23 +40,25 @@
     </section>
 
     <section class="card" id="signed-card" hidden>
-      <div class="card-head">
-        <h2>Signed form</h2>
-        <span class="badge ok">Signed</span>
-      </div>
-      <dl class="facts">
-        <div><dt>Signed by</dt><dd class="mono" id="signed-by"></dd></div>
-        <div><dt>Context</dt><dd class="mono" id="signed-context"></dd></div>
-      </dl>
-      <div class="field">
-        <div class="field-head"><span>Message operand (32 bytes): tag, date, name length, name, zero padding</span></div>
-        <pre class="mono" id="signed-message"></pre>
-      </div>
-      <div class="row">
-        <button id="download-signed" class="primary">Download signed form</button>
-        <button id="copy-signed" class="secondary">Copy JSON</button>
-        <a id="open-verify" class="button secondary" href="verify.html">Verify this form</a>
-      </div>
+      <details class="collapsible" id="signed-details">
+        <summary class="card-head">
+          <span class="summary-title"><span class="chevron" aria-hidden="true"></span><h2>Signed form</h2></span>
+          <span class="badge ok">Signed</span>
+        </summary>
+        <dl class="facts">
+          <div><dt>Signed by</dt><dd class="mono" id="signed-by"></dd></div>
+          <div><dt>Context</dt><dd class="mono" id="signed-context"></dd></div>
+        </dl>
+        <div class="field">
+          <div class="field-head"><span>Message operand (32 bytes): tag, date, name length, name, zero padding</span></div>
+          <pre class="mono" id="signed-message"></pre>
+        </div>
+        <div class="row">
+          <button id="download-signed" class="primary">Download signed form</button>
+          <button id="copy-signed" class="secondary">Copy JSON</button>
+          <a id="open-verify" class="button secondary" href="verify.html">Verify this form</a>
+        </div>
+      </details>
     </section>
 
     <p id="error" class="error" role="alert" hidden></p>
